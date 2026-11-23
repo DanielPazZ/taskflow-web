@@ -33,4 +33,10 @@ export class TicketService {
       { params }
     );
   }
-}
+
+  getTicketById(
+    id: string
+  ): Observable<Ticket> {
+    return this.http.get<Ticket>(`${this.apiUrl}/${id}`);
+  }
+} 

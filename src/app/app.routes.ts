@@ -13,6 +13,12 @@ export const routes: Routes = [
                 .then(m => m.TicketList)
     },
     {
+        path: 'tickets/:id',
+        loadComponent: () =>
+            import('./features/tickets/pages/ticket-detail/ticket-detail')
+                .then(m => m.TicketDetail)
+    },
+    {
         path: '**',
         redirectTo: 'tickets'
     }

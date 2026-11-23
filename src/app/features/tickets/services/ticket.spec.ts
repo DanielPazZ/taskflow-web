@@ -103,4 +103,33 @@ describe('TicketService', () => {
       }
     });
   });
+
+  it('debe solicitar un ticket por id', () => {
+    const mockTicket: Ticket = {
+      id: '1',
+      title: 'Crear API de requisiciones',
+      description: 'Implementar endpoints REST',
+      priority: 'HIGH',
+      project: 'Aplicación Farmacia',
+      type: 'TASK',
+      status: 'TODO',
+      parentTicket: null
+    };
+
+    let result: Ticket | undefined;
+
+    service.getTicketById('1').subscribe(response => {
+      result = response;
+    });
+
+    const request = httpMock.expectOne(
+      'http://localhost:3000/api/tickets/1'
+    );
+
+    expect(request.request.method).toBe('GET');
+
+    request.flush(mockTicket);
+
+    expect(result).toEqual(mockTicket);
+  });
 });
