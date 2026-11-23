@@ -28,60 +28,55 @@
 
   @if (tickets$ | async; as response) {
 
-    <p>
-      Total de tickets: {{ response.pagination.total }}
-    </p>
+  <p>
+    Total de tickets: {{ response.pagination.total }}
+  </p>
 
-    @if (response.data.length > 0) {
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Título</th>
-            <th>Proyecto</th>
-            <th>Prioridad</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
+  @if (response.data.length > 0) {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Proyecto</th>
+        <th>Prioridad</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
 
-        <tbody>
-          @for (ticket of response.data; track ticket.id) {
-            <tr>
-              <td>{{ ticket.id }}</td>
-              <td>{{ ticket.title }}</td>
-              <td>{{ ticket.project }}</td>
-              <td>{{ ticket.priority }}</td>
-              <td>{{ ticket.status }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    } @else {
-      <p>No hay tickets registrados.</p>
-    }
+    <tbody>
+      @for (ticket of response.data; track ticket.id) {
+      <tr (click)="goToDetail(ticket.id)" style="cursor: pointer">
+        <td>{{ ticket.id }}</td>
+        <td>{{ ticket.title }}</td>
+        <td>{{ ticket.project }}</td>
+        <td>{{ ticket.priority }}</td>
+        <td>{{ ticket.status }}</td>
+      </tr>
 
-    <div class="pagination">
-      <button
-        (click)="changePage(page() - 1)"
-        [disabled]="page() <= 1"
-      >
-        Anterior
-      </button>
+      }
+    </tbody>
+  </table>
+  } @else {
+  <p>No hay tickets registrados.</p>
+  }
 
-      <span>
-        Página {{ response.pagination.page }}
-        de {{ response.pagination.totalPages }}
-      </span>
+  <div class="pagination">
+    <button (click)="changePage(page() - 1)" [disabled]="page() <= 1">
+      Anterior
+    </button>
 
-      <button
-        (click)="changePage(page() + 1)"
-        [disabled]="page() >= response.pagination.totalPages"
-      >
-        Siguiente
-      </button>
-    </div>
+    <span>
+      Página {{ response.pagination.page }}
+      de {{ response.pagination.totalPages }}
+    </span>
+
+    <button (click)="changePage(page() + 1)" [disabled]="page() >= response.pagination.totalPages">
+      Siguiente
+    </button>
+  </div>
 
   } @else {
-    <p>Cargando tickets o no se pudo obtener la información.</p>
+  <p>Cargando tickets o no se pudo obtener la información.</p>
   }
 </section>

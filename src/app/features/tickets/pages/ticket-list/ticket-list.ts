@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
+import { Router } from '@angular/router';
 
 import { catchError, of, switchMap } from 'rxjs';
 
@@ -21,7 +22,9 @@ interface TicketFilter {
   styleUrl: './ticket-list.scss'
 })
 export class TicketList {
+
   private readonly ticketService = inject(TicketService);
+  private readonly router = inject(Router);
 
   readonly filter = signal<TicketFilter>({
     page: 1,
@@ -29,7 +32,6 @@ export class TicketList {
     status: null
   });
 
-  // Accesores derivados para mantener el template sin cambios
   readonly page = computed(() => this.filter().page);
   readonly limit = computed(() => this.filter().limit);
   readonly selectedStatus = computed(() => this.filter().status);
@@ -67,5 +69,9 @@ export class TicketList {
 
   changePage(value: number): void {
     this.filter.update(f => ({ ...f, page: value }));
+  }
+
+  goToDetail(id: string): void {
+    this.router.navigate(['/tickets', id]);
   }
 }

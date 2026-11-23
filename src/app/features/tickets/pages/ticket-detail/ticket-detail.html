@@ -1,0 +1,40 @@
+<section class="ticket-detail">
+  <a routerLink="/tickets" class="back-link">← Volver a la lista</a>
+
+  @if (state$ | async; as state) {
+    @if (state.loading) {
+      <p>Cargando ticket...</p>
+    }
+
+    @if (state.error) {
+      <p class="error">No se pudo cargar el ticket.</p>
+    }
+
+    @if (!state.loading && !state.error && state.ticket; as t) {
+      <h1>{{ t.title }}</h1>
+
+      <dl>
+        <dt>ID</dt>
+        <dd>{{ t.id }}</dd>
+
+        <dt>Proyecto</dt>
+        <dd>{{ t.project }}</dd>
+
+        <dt>Tipo</dt>
+        <dd>{{ t.type }}</dd>
+
+        <dt>Estado</dt>
+        <dd>{{ t.status }}</dd>
+
+        <dt>Prioridad</dt>
+        <dd>{{ t.priority }}</dd>
+
+        <dt>Descripción</dt>
+        <dd>{{ t.description ?? 'Sin descripción' }}</dd>
+
+        <dt>Ticket padre</dt>
+        <dd>{{ t.parentTicket ?? 'Sin padre' }}</dd>
+      </dl>
+    }
+  }
+</section>
