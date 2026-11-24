@@ -1,0 +1,29 @@
+<section class="login-page">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <h1>TaskFlow</h1>
+
+    <label>
+      Email
+      <input type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="error">Email inválido</small>
+      }
+    </label>
+
+    <label>
+      Contraseña
+      <input type="password" formControlName="password" autocomplete="current-password" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="error">Contraseña requerida</small>
+      }
+    </label>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Cargando...' : 'Iniciar sesión' }}
+    </button>
+  </form>
+</section>
