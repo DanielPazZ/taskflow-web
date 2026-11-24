@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../auth/services/auth.service';
 
 import { catchError, of, switchMap } from 'rxjs';
 
@@ -8,6 +9,7 @@ import { toObservable } from '@angular/core/rxjs-interop';
 
 import { TicketService } from '../../services/ticket';
 import { TicketStatus } from '../../models/ticket.model';
+
 
 interface TicketFilter {
   page: number;
@@ -25,6 +27,7 @@ export class TicketList {
 
   private readonly ticketService = inject(TicketService);
   private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
 
   readonly filter = signal<TicketFilter>({
     page: 1,
@@ -73,5 +76,10 @@ export class TicketList {
 
   goToDetail(id: string): void {
     this.router.navigate(['/tickets', id]);
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 }
