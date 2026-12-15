@@ -7,7 +7,8 @@ import { LoginRequest, LoginResponse } from '../models/auth.model';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api/auth';
+  // private readonly apiUrl = 'http://localhost:3000/api/auth';
+  private readonly apiUrl = '/api/auth';
   private readonly tokenKey = 'taskflow_token';
 
   readonly token = signal<string | null>(this.loadToken());
