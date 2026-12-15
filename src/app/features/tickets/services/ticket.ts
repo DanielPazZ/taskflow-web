@@ -12,7 +12,8 @@ export class TicketService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:3000/api/tickets';
+  // private readonly apiUrl = 'http://localhost:3000/api/tickets';
+  private readonly apiUrl = '/api/tickets';
 
   getTickets(
     page: number = 1,
