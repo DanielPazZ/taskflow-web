@@ -36,7 +36,7 @@ describe('AuthService', () => {
     }).subscribe();
 
     const request = httpMock.expectOne(
-      'http://localhost:3000/api/auth/login'
+      '/api/auth/login'
     );
 
     expect(request.request.method).toBe('POST');
@@ -59,7 +59,7 @@ describe('AuthService', () => {
     }).subscribe();
 
     const req = httpMock.expectOne(
-      'http://localhost:3000/api/auth/login'
+      '/api/auth/login'
     );
     req.flush({ token: 'temp-token' });
 
