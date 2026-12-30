@@ -53,7 +53,7 @@ describe('TicketService', () => {
 
     const request = httpMock.expectOne(req =>
       req.method === 'GET' &&
-      req.url === 'http://localhost:3000/api/tickets' &&
+      req.url === '/api/tickets' &&
       req.params.get('page') === '1' &&
       req.params.get('limit') === '10'
     );
@@ -88,7 +88,7 @@ describe('TicketService', () => {
     service.getTickets().subscribe();
 
     const request = httpMock.expectOne(
-      'http://localhost:3000/api/tickets?page=1&limit=10'
+      '/api/tickets?page=1&limit=10'
     );
 
     expect(request.request.params.has('status')).toBe(false);
@@ -123,7 +123,7 @@ describe('TicketService', () => {
     });
 
     const request = httpMock.expectOne(
-      'http://localhost:3000/api/tickets/1'
+      '/api/tickets/1'
     );
 
     expect(request.request.method).toBe('GET');
